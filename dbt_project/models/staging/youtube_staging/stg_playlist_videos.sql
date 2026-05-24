@@ -1,0 +1,22 @@
+SELECT 
+playlist_id
+,video_id
+,playlist_item_id
+,position
+,added_at
+,category_id
+,live_broadcast
+,default_language
+,tags
+,thumbnail_url
+,duration
+,dimension
+,definition
+,caption
+,licensed_content
+,projection
+,view_count
+,like_count
+,comment_count
+,favorite_count
+FROM {{ source('youtube', 'playlist_videos') }}
