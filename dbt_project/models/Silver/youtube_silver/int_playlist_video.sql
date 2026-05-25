@@ -58,4 +58,3 @@ FROM PLATLIST_VIDEO AS PV
 LEFT JOIN PLATLIST AS P ON PV.playlist_id = P.playlist_id
 LEFT JOIN VIDEO AS V ON PV.video_id = V.video_id
 WHERE TRUE
-AND UPPER(V.video_title) LIKE '%ZOMBIE%'

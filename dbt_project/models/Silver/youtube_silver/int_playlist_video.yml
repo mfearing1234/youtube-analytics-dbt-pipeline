@@ -1,6 +1,6 @@
 models:
   - name: int_playlist_video
-    description: "Intermediate table for YouTube playlist videos data, used for further transformations."
+    description: "Intermediate table for YouTube playlist videos data, used for further transformations. This specifically is looking for any video that is related to Call of Duty Zombies."
     columns:
       - name: playlist_video_id
         description: "The unique identifier for the playlist video record."
