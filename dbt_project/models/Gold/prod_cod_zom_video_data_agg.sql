@@ -13,4 +13,5 @@ AND (UPPER(video_title) LIKE '%ZOMBIE%'
      OR UPPER(playlist_title) LIKE '%ZOMBIE%'
      OR UPPER(playlist_description) LIKE '%ZOMBIE%'
      OR UPPER(video_description) LIKE '%EGG%')
+     OR UPPER(video_description) LIKE '%EE%'
 GROUP BY playlist_title
