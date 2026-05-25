@@ -1,4 +1,4 @@
-WITH PLATLIST_VIDEO AS (
+WITH PLAYLIST_VIDEO AS (
     SELECT
         playlist_id,
         video_id,
@@ -7,7 +7,7 @@ WITH PLATLIST_VIDEO AS (
     FROM {{ ref('stg_playlist_videos') }}
 )
 
-,PLATLIST AS (
+,PLAYLIST AS (
     SELECT
         playlist_id,
         channel_id,
@@ -40,7 +40,7 @@ SELECT
     PV.video_id,
     PV.position,
     PV.added_at,
-    P.playlist_title,
+    IFNULL(P.playlist_title, 'Cod Zombies: No Playlist Found') AS playlist_title,
     P.playlist_description,
     P.playlist_published_at,
     P.playlist_ingested_at,
@@ -54,7 +54,7 @@ SELECT
     V.video_like_count,
     V.video_comment_count,
     V.video_ingested_at
-FROM PLATLIST_VIDEO AS PV
-LEFT JOIN PLATLIST AS P ON PV.playlist_id = P.playlist_id
+FROM PLAYLIST_VIDEO AS PV
+LEFT JOIN PLAYLIST AS P ON PV.playlist_id = P.playlist_id
 LEFT JOIN VIDEO AS V ON PV.video_id = V.video_id
 WHERE TRUE
