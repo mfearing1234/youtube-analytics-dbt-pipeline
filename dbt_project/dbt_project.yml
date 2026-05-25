@@ -11,14 +11,18 @@ clean-targets:
 
 seeds:
   # Builds seeds into '<your_schema_name>_raw'
-  youtube:
-    +schema: raw
+  dbt_project:
+    +schema: stg
 
 models:
-  youtube:
-    +static_analysis: strict
-    # Materialize staging models as views, and marts as tables
-    staging:
+  # Materialize staging models as views, and marts as tables
+  dbt_project:
+    Bronze:
       +materialized: view
-    marts:
+      +schema: bronze
+    Silver:
+      +materialized: view
+      +schema: silver
+    Gold:
       +materialized: table
+      +schema: gold
