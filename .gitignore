@@ -1,0 +1,9 @@
+
+.databricks
+.env
+databricks.yml
+uv.lock
+settings.json
+claude
+dbt.log
+package-lock.yml

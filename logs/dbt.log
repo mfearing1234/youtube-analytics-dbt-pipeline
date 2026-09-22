@@ -80,3 +80,106 @@
 {"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019e5c8e-8316-73c2-ada6-2c1174bce351","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":30157,"thread":"tokio-rt-worker","ts":"2026-05-25T00:35:04.091480Z"}}
 {"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019e5c8e-8316-73c2-ada6-2c1174bce351","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":30157,"thread":"tokio-rt-worker","ts":"2026-05-25T00:35:04.091570Z"}}
 {"data":{"completed_at":"2026-05-25T00:35:04.370078Z","elapsed":0.28131169080734253,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019e5c8e-8316-73c2-ada6-2c1174bce351","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [281ms]","name":"CommandCompleted","pid":30157,"thread":"tokio-rt-worker","ts":"2026-05-25T00:35:04.370158Z"}}
+==================== 2026-09-21T22:10:44.516936Z | 01a0c605-80a3-7e00-aee6-1d05f6f40df9 ====================
+22:10:44.517097 [info ]: Installing dbt project and profile setup
+22:10:44.537457 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+22:10:44.537684 [info ]: Success Project created successfully!
+22:10:44.537776 [info ]: Info Project name: jaffle_shop
+22:10:44.537837 [info ]: Info Project directory: jaffle_shop
+22:10:49.946923 [info ]: Info Setting up your profile...
+22:10:49.947107 [info ]: Info Creating new profile...
+22:10:52.518495 [info ]: Found dbt_cloud.yml configuration
+22:10:52.518653 [info ]: Found active project: Engineering (ID: 70471823559509)
+22:10:57.936074 [warn ]: [DbtPlatformApiError (dbt1204)]: Failed to fetch cloud config: Failed to fetch user credentials: error in response: status code 404 Not Found
+22:10:57.936120 [info ]: No cloud config found for this adapter/project
+22:14:59.400334 [info ]: Success Profile written to C:\Users\matth\.dbt\profiles.yml
+22:14:59.400585 [info ]: Validating profile inputs, adapters, and connection
+
+22:14:59.400730 [info ]: dbt-fusion 2.0.0-preview.218
+22:14:59.401136 [info ]: Started loading project
+22:14:59.402139 [info ]: Loading ~/.dbt/profiles.yml
+22:14:59.411972 [info ]: Finished loading project [  0.01s]
+22:14:59.412205 [info ]: Started debugging
+22:14:59.412307 [info ]: Debugging profile: dev
+22:14:59.412380 [info ]: Debugging dbt version: 2.0.0-preview.218
+22:14:59.412467 [info ]: Debugging platform: windows x86_64 (windows)
+22:14:59.412563 [info ]: Debugging adapter type: databricks (remote)
+22:14:59.447196 [info ]: Debugging dependencies:
+  git: OK
+22:14:59.447408 [info ]: Debugging connection:
+  "schema": "youtube",
+  "host": "https://dbc-aec12dc2-641c.cloud.databricks.com/oidc",
+  "http_path": "https://dbc-aec12dc2-641c.cloud.databricks.com/oidc"
+22:14:59.447735 [debug]: Databricks driver resolved: databricks 0.21.0.dev+dbt0.21.13
+22:15:05.958789 [info ]: Debugging connection test: ERROR
+22:15:05.959017 [info ]: Finished debugging [  6.55s]
+22:15:05.959159 [error]: [AuthenticationFailed (dbt1011)]: dbt was unable to connect to the database configured for the `databricks` adapter.
+The following error was returned:
+
+failed to initialize authenticator: unable to generate oauth2.Config: could not lookup provider details: Get "https://https//dbc-aec12dc2-641c.cloud.databricks.com/oidc/oidc/.well-known/openid-configuration": dial tcp: lookup https: no such host
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/core/connect-data-platform/connection-profiles
+22:15:06.638114 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' with 1 warning and 1 error for target 'dev' [4m 22s]
+==================== 2026-09-21T22:15:17.759808Z | 01a0c609-abfe-70e0-beca-005d7c3a579a ====================
+22:15:17.759993 [info ]: Installing dbt project and profile setup
+22:15:17.762471 [info ]: Warning Directory 'jaffle_shop' already exists, using 'jaffle_shop_1' instead
+22:15:17.777583 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+22:15:17.777764 [info ]: Success Project created successfully!
+22:15:17.777849 [info ]: Info Project name: jaffle_shop_1
+22:15:17.777920 [info ]: Info Project directory: jaffle_shop_1
+22:15:26.168753 [info ]: Info Using existing profile 'jaffle_shop'
+22:15:26.169532 [info ]: Success Set profile 'jaffle_shop' in dbt_project.yml
+22:15:26.169715 [info ]: Validating profile inputs, adapters, and connection
+
+22:15:26.169884 [info ]: dbt-fusion 2.0.0-preview.218
+22:15:26.170249 [info ]: Started loading project
+22:15:26.178817 [info ]: Loading ~/.dbt/profiles.yml
+22:15:26.179481 [info ]: Finished loading project [  0.01s]
+22:15:26.179621 [info ]: Started debugging
+22:15:26.179675 [info ]: Debugging profile: dev
+22:15:26.179736 [info ]: Debugging dbt version: 2.0.0-preview.218
+22:15:26.179811 [info ]: Debugging platform: windows x86_64 (windows)
+22:15:26.179890 [info ]: Debugging adapter type: databricks (remote)
+22:15:26.209815 [info ]: Debugging dependencies:
+  git: OK
+22:15:26.210007 [info ]: Debugging connection:
+  "schema": "youtube",
+  "host": "https://dbc-aec12dc2-641c.cloud.databricks.com/oidc",
+  "http_path": "https://dbc-aec12dc2-641c.cloud.databricks.com/oidc"
+22:15:26.210227 [debug]: Databricks driver resolved: databricks 0.21.0.dev+dbt0.21.13
+22:15:31.662835 [info ]: Debugging connection test: ERROR
+22:15:31.663073 [info ]: Finished debugging [  5.48s]
+22:15:31.663264 [error]: [AuthenticationFailed (dbt1011)]: dbt was unable to connect to the database configured for the `databricks` adapter.
+The following error was returned:
+
+failed to initialize authenticator: unable to generate oauth2.Config: could not lookup provider details: Get "https://https//dbc-aec12dc2-641c.cloud.databricks.com/oidc/oidc/.well-known/openid-configuration": dial tcp: lookup https: no such host
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/core/connect-data-platform/connection-profiles
+22:15:31.936393 [info ]: 
+==================== Execution Summary =====================
+Finished 'init' with 1 error for target 'dev' [14.2s]
+==================== 2026-09-21T22:15:52.549387Z | 01a0c60a-33e3-7a20-bcef-8833cf468614 ====================
+22:15:52.549592 [info ]: Installing dbt project and profile setup
+22:15:52.551939 [info ]: Warning Directory 'jaffle_shop' already exists, using 'jaffle_shop_2' instead
+22:15:52.567038 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+22:15:52.567233 [info ]: Success Project created successfully!
+22:15:52.567300 [info ]: Info Project name: jaffle_shop_2
+22:15:52.567365 [info ]: Info Project directory: jaffle_shop_2
+==================== 2026-09-21T22:16:54.657420Z | 01a0c60b-2680-7292-a916-2e720ab9804c ====================
+22:16:54.657591 [info ]: Installing dbt project and profile setup
+22:16:54.659921 [info ]: Warning Directory 'jaffle_shop' already exists, using 'jaffle_shop_3' instead
+22:16:54.674719 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+22:16:54.674888 [info ]: Success Project created successfully!
+22:16:54.674955 [info ]: Info Project name: jaffle_shop_3
+22:16:54.675143 [info ]: Info Project directory: jaffle_shop_3
+==================== 2026-09-21T22:19:27.205987Z | 01a0c60d-7a64-7b10-b9a0-00a9c1f6b794 ====================
+22:19:27.206177 [info ]: Installing dbt project and profile setup
+22:19:27.208987 [info ]: Warning Directory 'jaffle_shop' already exists, using 'jaffle_shop_4' instead
+22:19:27.222378 [info ]: Info Created .vscode/extensions.json with dbt extension recommendation
+22:19:27.222551 [info ]: Success Project created successfully!
+22:19:27.222649 [info ]: Info Project name: jaffle_shop_4
+22:19:27.222750 [info ]: Info Project directory: jaffle_shop_4
