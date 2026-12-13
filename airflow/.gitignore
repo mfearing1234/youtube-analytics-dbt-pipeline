@@ -1,0 +1,8 @@
+# Local secrets and runtime artifacts - never commit
+.env
+config/simple_auth_passwords.json
+logs/
+*_log.txt
+__pycache__/
+install_docker.bat
+install_log.txt
