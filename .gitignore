@@ -1,0 +1,16 @@
+# Environments / secrets
+.databricks
+.env
+databricks.yml
+
+# Lockfiles / local tool state
+uv.lock
+.claude/
+
+# dbt artifacts and logs
+logs/
+dbt_project/logs/
+dbt_project/target/
+dbt_project/dbt_packages/
+**/dbt.log
+**/query_log.sql
