@@ -13,3 +13,5 @@ SELECT
 FROM {{ source('youtube', 'videos') }}
 WHERE TRUE
 AND UPPER(TITLE) LIKE '%ZOMBIE%'
+-- keep only the most recently ingested row per VIDEO_ID
+QUALIFY ROW_NUMBER() OVER (PARTITION BY VIDEO_ID ORDER BY INGESTED_AT DESC) = 1
