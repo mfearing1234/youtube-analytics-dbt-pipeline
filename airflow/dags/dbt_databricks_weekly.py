@@ -6,8 +6,10 @@ from airflow.providers.standard.operators.bash import BashOperator
 
 DBT = "/home/airflow/dbt_venv/bin/dbt"
 PROJECT = "/opt/airflow/dbt_project"
-# keep dbt's output out of the repo folder
-FLAGS = f"--profiles-dir {PROJECT}/ci --target prod --target-path /tmp/dbt_target --log-path /tmp/dbt_logs"
+# `dbt deps` has no --target-path option, so it gets a shorter flag set
+DEPS_FLAGS = f"--profiles-dir {PROJECT}/ci --target prod --log-path /tmp/dbt_logs"
+# keep dbt's build output out of the repo folder
+FLAGS = f"{DEPS_FLAGS} --target-path /tmp/dbt_target"
 
 
 @dag(
@@ -24,7 +26,7 @@ def dbt_databricks_weekly():
     dbt_deps = BashOperator(
         task_id="dbt_deps",
         task_display_name="1. Install dbt packages",
-        bash_command=f"cd {PROJECT} && {DBT} deps {FLAGS}",
+        bash_command=f"cd {PROJECT} && {DBT} deps {DEPS_FLAGS}",
     )
     dbt_run = BashOperator(
         task_id="dbt_run",
