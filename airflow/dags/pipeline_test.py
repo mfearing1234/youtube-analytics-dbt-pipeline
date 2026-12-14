@@ -1,12 +1,10 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 import logging
 import pendulum
 import logging
 from airflow.sdk import dag, task
 log = logging.getLogger(__name__)
 
-
-@dag(schedule="@daily", start_date=datetime(2026, 1, 1), catchup=False, tags=["example"])
 
 def notify_failure(context):
     print(f"Task {context['task_instance'].task_id} failed. Sending notification...")
@@ -34,20 +32,23 @@ def notify_failure(context):
 )
 
 def sales_daily_etl():
-    @task
+    @task(task_id = "extract_sales_data")
     def extract(logical_date=None) -> str:
         # Pull only this run's window so reruns are idempotent
         path = f"/tmp/sales_{logical_date:%Y%m%d}.parquet"
         log.info("Extracting to %s", path)
         return path                              # pass a path, not the data
 
-    @task
+    @task(task_id = "transform_sales_data")
     def transform(path: str) -> str:
         log.info("Transforming %s", path)
         return path.replace(".parquet", "_clean.parquet")
 
-    @task
+    @task(task_id = "load_sales_data")
     def load(path: str) -> None:
         log.info("Loading %s (use MERGE/upsert so reruns don't duplicate)", path)
 
     load(transform(extract()))
+
+
+sales_daily_etl()

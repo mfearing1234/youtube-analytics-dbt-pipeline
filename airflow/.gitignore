@@ -6,3 +6,4 @@ logs/
 __pycache__/
 install_docker.bat
 install_log.txt
+rebuild_log.txt
