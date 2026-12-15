@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_playlist
+    description: One row per playlist, keeping the most recently ingested record for each playlist_id.
     columns:
       - name: playlist_id
         description: The unique identifier for each playlist.

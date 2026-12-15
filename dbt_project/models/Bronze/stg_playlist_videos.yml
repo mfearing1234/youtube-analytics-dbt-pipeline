@@ -1,6 +1,8 @@
+version: 2
+
 models:
   - name: stg_playlist_videos
-    description: "Staging table for YouTube playlist videos data."
+    description: "Staging view over youtube.playlist_videos: playlist membership plus video attributes and statistics, one row per playlist item per ingestion run."
     columns:
       - name: playlist_id
         description: "The unique identifier for the playlist."
@@ -42,4 +44,4 @@ models:
         description: "The number of comments the video has received."
       - name: favorite_count
         description: "The number of times the video has been marked as a favorite."
-    
+    

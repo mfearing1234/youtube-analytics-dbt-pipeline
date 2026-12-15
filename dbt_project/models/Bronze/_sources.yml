@@ -1,16 +1,15 @@
 version: 2
 
-# Try using these source definitions instead!
 sources:
   - name: youtube
     schema: "youtube"
-    description: YouTube data including playlists, videos, and playlist-video relationships
+    description: Raw YouTube Data API v3 tables loaded by the Databricks ingestion notebook. Append-only; every row carries an ingested_at timestamp.
     tables:
       - name: playlists
-        description: One record per playlist created by a user
+        description: One record per playlist per ingestion run
       - name: videos
-        description: One record per video uploaded by a user
+        description: One record per video per ingestion run
       - name: playlist_videos
-        description: One record per video included in a playlist
+        description: One record per playlist item per ingestion run
         config:
           loaded_at_field: ingested_at

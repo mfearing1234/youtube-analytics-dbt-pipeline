@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: stg_videos
+    description: One row per video whose title contains "zombie", keeping the most recently ingested record for each video_id.
     columns:
       - name: VIDEO_ID
         description: The unique identifier for each video.
