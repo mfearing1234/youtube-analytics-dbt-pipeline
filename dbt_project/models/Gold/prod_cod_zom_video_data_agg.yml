@@ -1,36 +1,24 @@
+version: 2
+
 models:
   - name: prod_cod_zom_video_data_agg
-    description: "Aggregated data for Call of Duty Zombies videos, including total views, likes, comments, and other relevant metrics. This table is designed to provide insights into the performance of Call of Duty Zombies videos on YouTube."
+    description: >
+      Reporting table with one row per playlist title, summarizing engagement for
+      Call of Duty Zombies videos on YouTube. Rows from int_playlist_video are kept
+      when the video or playlist title or description mentions zombies, or when the
+      video description mentions an Easter egg ("EGG" or "EE").
     columns:
-      - name: video_id
-        description: "The unique identifier for the video."
+      - name: playlist_title
+        description: The playlist the videos belong to.
       - name: total_views
-        description: "The total number of views the video has received."
+        description: Total views across the playlist's videos.
       - name: total_likes
-        description: "The total number of likes the video has received."
+        description: Total likes across the playlist's videos.
       - name: total_comments
-        description: "The total number of comments the video has received."
-      - name: total_favorites
-        description: "The total number of times the video has been marked as a favorite."
-      - name: average_duration
-        description: "The average duration of the video in seconds."
-      - name: category_id
-        description: "The category ID of the video."
-      - name: live_broadcast
-        description: "Indicates if the video is a live broadcast."
-      - name: default_language
-        description: "The default language of the video."
-      - name: tags
-        description: "The tags associated with the video."
-      - name: thumbnail_url
-        description: "The URL of the video's thumbnail image."
-      - name: dimension
-        description: "The dimension of the video (e.g., 2D, 3D)."
-      - name: definition
-        description: "The definition of the video (e.g., SD, HD)."
-      - name: caption
-        description: "Indicates if the video has captions."
-      - name: licensed_content
-        description: "Indicates if the video is licensed content."
-      - name: projection
-        description: "The projection format of the video (e.g., rectangular, 360)."
+        description: Total comments across the playlist's videos.
+      - name: total_videos
+        description: Number of videos in the playlist that match the filter.
+      - name: latest_video_published_at
+        description: Publish timestamp of the most recent video.
+      - name: earliest_video_published_at
+        description: Publish date of the earliest video.
