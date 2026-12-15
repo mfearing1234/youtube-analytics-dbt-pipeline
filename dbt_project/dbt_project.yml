@@ -20,9 +20,12 @@ models:
     Bronze:
       +materialized: view
       +schema: bronze
+      +tags: ['bronze']
     Silver:
       +materialized: view
       +schema: silver
+      +tags: ['silver']
     Gold:
       +materialized: table
       +schema: gold
+      +tags: ['gold']
