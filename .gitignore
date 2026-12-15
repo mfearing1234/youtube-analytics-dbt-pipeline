@@ -3,9 +3,8 @@
 .env
 databricks.yml
 
-# Lockfiles / local tool state
+# Lockfiles
 uv.lock
-.claude/
 
 # dbt artifacts and logs
 logs/
